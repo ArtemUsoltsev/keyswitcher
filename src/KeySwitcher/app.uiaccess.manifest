@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <!--
+    Збірка для вікон адміністратора (Г4): build.ps1 -UiAccess, лише з підписом.
+    Windows запускає exe з uiAccess="true" тільки якщо він підписаний довіреним сертифікатом
+    і лежить у захищеній теці (Program Files, System32). Інакше запуск завершується помилкою.
+  -->
+  <assemblyIdentity version="1.0.0.0" name="KeySwitcher.app"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="true" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>

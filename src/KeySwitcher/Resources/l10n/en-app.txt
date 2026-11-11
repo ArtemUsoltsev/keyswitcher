@@ -1,0 +1,95 @@
+# Г7: переклад англійською — меню трею, повідомлення, гарячі клавіші, імпорт налаштувань, оновлення.
+KeySwitcher уже запущено: закрийте його перед самоперевіркою.	KeySwitcher is already running. Close it before running the self-test.
+KeySwitcher уже запущено — шукайте іконку в треї.	KeySwitcher is already running. Look for its icon in the system tray.
+Невідома помилка	Unknown error
+KeySwitcher: сталася помилка у вікні програми. Перемикання розкладки продовжує працювати.\n{0}	KeySwitcher: something went wrong in the app window. Layout switching keeps working.\n{0}
+KeySwitcher зупинено через помилку. Запустіть програму знову.\n{0}	KeySwitcher stopped because of an error. Please start it again.\n{0}
+Автоматичний режим	Automatic mode
+Режим підказки (Tab приймає)	Suggestion mode (Tab accepts)
+Ручний режим (лише гарячі клавіші)	Manual mode (shortcuts only)
+Перетворити виділений текст	Convert selected text
+Транслітерувати виділене	Transliterate selection
+Змінити регістр виділеного	Change case of selection
+Перетворити текст у буфері обміну	Convert clipboard text
+Призупинити	Pause
+На 15 хвилин	For 15 minutes
+На 1 годину	For 1 hour
+До перезапуску програми	Until the app restarts
+Відновити роботу	Resume
+Не виправляти в цій програмі	Don't correct in this app
+Запускати разом з Windows	Start with Windows
+Оновити	Update
+Налаштування…	Settings…
+Відкрити теку журналу	Open log folder
+Як користуватися	How to use
+Про програму	About
+Вихід	Exit
+ (призупинено до перезапуску)	 (paused until restart)
+ (призупинено до {0:HH:mm})	 (paused until {0:HH:mm})
+Не виправляти в «{0}»	Don't correct in “{0}”
+англійська	English
+українська	Ukrainian
+російська	Russian
+інша мова	other language
+KeySwitcher — {0}, призупинено	KeySwitcher — {0}, paused
+KeySwitcher — {0}, призупинено до {1:HH:mm}	KeySwitcher — {0}, paused until {1:HH:mm}
+KeySwitcher — {0}, не виправляє: програма на весь екран	KeySwitcher — {0}, not correcting: full-screen app
+KeySwitcher — {0}, режим: {1}	KeySwitcher — {0}, mode: {1}
+ручний	manual
+підказка	suggestion
+автоматичний	automatic
+Теку з оновленнями не задано	Update folder isn't set
+Оновити до версії {0}…	Update to version {0}…
+Є нова версія KeySwitcher	New version of KeySwitcher available
+Версія {0} у теці оновлень. Клацніть, щоб встановити.	Version {0} is in the update folder. Click to install.
+Встановити KeySwitcher {0}?\n\nПрограма закриється на час оновлення й запуститься знову. Windows може попросити дозволу адміністратора.	Install KeySwitcher {0}?\n\nThe app will close during the update and start again. Windows may ask for administrator permission.
+KeySwitcher — оновлення	KeySwitcher — update
+файл оновлення зник з теки	the update file is no longer in the folder
+Не вдалося запустити оновлення: {0}	Couldn't start the update: {0}
+Не вдалося зберегти налаштування: {0}	Couldn't save settings: {0}
+Не вдалося змінити автозапуск: {0}	Couldn't change the startup setting: {0}
+Перетворити останнє слово	Convert last word
+Перемкнути режим	Switch mode
+Перетворити всю фразу	Convert whole phrase
+Однакову гарячу клавішу не можна призначити двом діям.	The same shortcut can't be assigned to two actions.
+Окреме натискання правого Ctrl уже вмикає кириличну розкладку. Оберіть іншу клавішу або вимкніть перемикання мови клавішами Ctrl.	Pressing Right Ctrl alone already switches to the Cyrillic layout. Choose another key or turn off switching languages with the Ctrl keys.
+файл пошкоджено: {0}	the file is damaged: {0}
+це не файл налаштувань KeySwitcher	this isn't a KeySwitcher settings file
+файл зроблено новішою версією KeySwitcher	the file was created by a newer version of KeySwitcher
+Мої слова: додати {0}	My words: add {0}
+Не виправляти: додати {0}	Don't correct: add {0}
+Програми-виключення: додати {0}	Excluded apps: add {0}
+Мова для програми: задати для {0}	Language per app: set for {0}
+Гарячі клавіші: замінити {0}	Shortcuts: replace {0}
+Гарячі клавіші з файла не підійшли й лишаться ваші: {0}	Shortcuts from the file can't be used, yours will stay: {0}
+Не змінюється, бо встановлено адміністратором: {0}	Not changed because it's set by your administrator: {0}
+У файлі немає нічого нового для цього комп'ютера.	The file has nothing new for this computer.
+Шлях до теки має бути повним: C:\\… або \\\\сервер\\тека	The folder path must be a full path: C:\\… or \\\\server\\folder
+У теці немає {0} або тека недоступна	{0} isn't in the folder, or the folder is unavailable
+Не вдалося прочитати версію з {0}	Couldn't read the version from {0}
+Встановлено найновішу версію ({0})	You have the latest version ({0})
+Є версія {0}, але файла {1} у теці немає	Version {0} is available, but {1} isn't in the folder
+Доступна версія {0}	Version {0} is available
+Тека з оновленнями недоступна	Update folder is unavailable
+немає	none
+Right Ctrl (окреме натискання)	Right Ctrl (pressed alone)
+{0} уже використовується Windows або більшістю програм.	{0} is already used by Windows or most apps.
+{0} друкує або редагує текст. Додайте Ctrl або Alt.	{0} types or edits text. Add Ctrl or Alt.
+{0} збігається з AltGr: у розширеній українській розкладці так набираються символи (наприклад, ґ).	{0} is the same as AltGr: the Ukrainian (Enhanced) layout uses it to type extra letters.
+Хост треба створювати в UI-потоці з циклом повідомлень.	The host must be created on a UI thread with a message loop.
+# Аудит 2026-11-11, розділ 4.2: налаштування, що не прочиталися (S-03), перевірка й встановлення оновлень (S-02, S-04, S-10).
+Файл {0} не вдалося прочитати під час запуску, тому зміни не зберігаються, щоб не затерти його. Перезапустіть KeySwitcher.	{0} couldn't be read at startup, so changes aren't saved to avoid overwriting it. Restart KeySwitcher.
+KeySwitcher: налаштування не прочитано	KeySwitcher: settings couldn't be read
+Файл налаштувань зайнятий чи недоступний. Програма працює з типовими налаштуваннями й не зберігатиме змін, щоб не затерти ваші. Перезапустіть KeySwitcher пізніше.	The settings file is locked or unavailable. The app is running with default settings and won't save changes, so your own settings aren't overwritten. Restart KeySwitcher later.
+Оновлено до версії {0}	Updated to version {0}
+Є версія {0}, але в {1} немає рядка sha256 з контрольною сумою MSI. Без неї оновлення не встановлюється; зверніться до адміністратора.	Version {0} is available, but {1} has no sha256 line with the MSI checksum. Without it the update isn't installed; contact your administrator.
+Контрольна сума MSI не збігається з {0}: файл пошкоджено або підмінено. Оновлення не встановлено.	The MSI checksum doesn't match {0}: the file is damaged or has been replaced. The update wasn't installed.
+MSI не підписано або підпис недійсний, а програму підписано. Оновлення не встановлено.	The MSI isn't signed or its signature is invalid, while the app is signed. The update wasn't installed.
+MSI підписано іншим видавцем ({0}), ніж програму. Оновлення не встановлено.	The MSI is signed by a different publisher ({0}) than the app. The update wasn't installed.
+msiexec не запустився	msiexec didn't start
+Оновлення скасовано.	The update was cancelled.
+Оновлення встановлено. Щоб завершити, перезавантажте комп'ютер.	The update is installed. Restart the computer to finish.
+Зараз виконується інше встановлення. Спробуйте оновитися пізніше.	Another installation is in progress. Try updating later.
+Оновлення не встановлено (код msiexec {0}). Подробиці — у {1}.	The update wasn't installed (msiexec code {0}). Details are in {1}.
+Ця копія запущена не з Program Files: оновлення встановить KeySwitcher у Program Files, а цю копію не змінить.	This copy isn't running from Program Files: the update installs KeySwitcher into Program Files and leaves this copy unchanged.
+Програму перезапущено після помилки. Подробиці — в журналі: меню значка → «Відкрити теку журналу».	The program was restarted after an error. Details are in the log: tray icon menu → "Open log folder".

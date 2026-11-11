@@ -1,0 +1,157 @@
+# Г7: переклад вікна налаштувань. Рядок: український текст<TAB>English text; \n, \t, \\ екрановані.
+Увімкнено	On
+Вимкнено	Off
+Увімк.	On
+Вимк.	Off
+Win не підтримується	Win isn't supported
+Цю клавішу не можна використати	This key can't be used
+Натисніть комбінацію…	Press a key combination…
+Не призначено	Not assigned
+змінити: натисніть нову	to change, press a new one
+Загальні	General
+Мови	Languages
+Гарячі клавіші	Shortcuts
+Словник і винятки	Dictionary and exclusions
+Сніпети	Snippets
+Діагностика	Diagnostics
+Перенесення й оновлення	Transfer and updates
+Про програму	About
+KeySwitcher — налаштування	KeySwitcher settings
+Перемикач розкладки	Keyboard layout switcher
+Режим роботи	Operating mode
+Авто	Auto
+Підказка	Suggest
+Ручний	Manual
+Режим	Mode
+Слово, набране не в тій розкладці, виправляється саме після пробілу	A word typed in the wrong layout is fixed automatically after Space
+Біля курсора з'являється підказка, Tab її приймає	A suggestion appears next to the cursor; press Tab to accept it
+Нічого не змінюється само — лише за гарячими клавішами	Nothing changes on its own, only with shortcuts
+Запускати разом з Windows	Start with Windows
+Увімкнено для всіх користувачів цього комп'ютера (задано під час встановлення)	Turned on for all users of this computer (set during installation)
+KeySwitcher з'являтиметься в треї після входу в систему	KeySwitcher appears in the notification area after you sign in
+Показувати мову біля курсора	Show language next to the cursor
+Після перемикання розкладки біля текстового курсора на мить з'являється EN, UA чи RU	After a layout switch, EN, UA or RU briefly appears next to the text cursor
+Мова інтерфейсу	Interface language
+Авто — за мовою Windows. Зміниться після перезапуску KeySwitcher	Auto follows the Windows language. Takes effect after KeySwitcher restarts
+Розпізнавання	Recognition
+Мінімальна довжина слова	Minimum word length
+Коротші слова не виправляються автоматично	Shorter words aren't fixed automatically
+Виправляти випадковий CapsLock	Fix accidental Caps Lock
+пРИВІТ стає Привіт, а CapsLock вимикається. Слова повністю великими літерами не змінюються	hELLO becomes Hello and Caps Lock turns off. Words in all capitals stay as they are
+Виправляти дві великі на початку слова	Fix two capitals at the start of a word
+ПРивіт стає Привіт, якщо Shift відпущено запізно. Абревіатури на кшталт IT чи PDF не змінюються	HEllo becomes Hello if Shift was released too late. Abbreviations like IT or PDF stay as they are
+Виправляти останнє слово перед Enter і Tab	Fix the last word before Enter and Tab
+Діє, коли перед цим словом у рядку вже були інші слова: повідомлення в чаті, рядок у документі	Works when the line already has other words before it: a chat message, a line in a document
+Також єдине слово перед Enter і Tab	Also a single word before Enter and Tab
+Обережно: так набирають паролі. Якщо програма не позначає своє поле як пароль, він може змінитися	Careful: this is how passwords are typed. If an app doesn't mark its field as a password, the password may be changed
+Виправляти попередні короткі слова	Fix preceding short words
+Коли слово виправлено, разом із ним виправляються й короткі слова перед ним: «z yt pyf» стане «я не знаю»	When a word is fixed, the short words typed right before it are fixed along with it
+Backspace скасовує виправлення	Backspace undoes a fix
+Одразу після автовиправлення Backspace повертає слово, як було набрано	Right after an automatic fix, Backspace restores the word as it was typed
+Не виправляти на весь екран	Don't fix in full screen
+В іграх, під час показу слайдів і в режимі презентації автовиправлення вимикається саме	Automatic fixing turns off by itself in games, slide shows and presentation mode
+Українська	Ukrainian
+Російська	Russian
+Основна кирилична мова	Primary Cyrillic language
+Куди перемикати слово, яке підходить і українською, і російською	Where to switch a word that fits both Ukrainian and Russian
+Діє, коли увімкнено російську (сторінка «Мови»)	Applies when Russian is turned on (Languages page)
+Сповіщення про виправлення	Fix notifications
+Тихий звук	Quiet sound
+Короткий негучний сигнал, коли слово виправлено автоматично	A short, soft sound when a word is fixed automatically
+Підсвічувати значок у треї	Highlight the tray icon
+Значок мови на мить отримує зелену рамку, коли слово виправлено автоматично	The language icon briefly gets a green outline when a word is fixed automatically
+Між якими мовами перемикати слова. Розкладки мають бути додані у Windows: Параметри → Час і мова → Мова та регіон.	Which languages to switch words between. The layouts must be added in Windows: Settings > Time & language > Language & region.
+Англійська	English
+Обов'язкова	Required
+Додатково до англійської та української	In addition to English and Ukrainian
+Російська розкладка не встановлена у Windows	The Russian layout isn't installed in Windows
+Клацніть у поле й натисніть потрібну комбінацію, наприклад Ctrl+Shift+Q. Клавіші, що друкують текст, можна використати лише з Ctrl або Alt. Поки відкрите це вікно, гарячі клавіші KeySwitcher не діють.	Click a box and press the key combination you want, for example Ctrl+Shift+Q. Keys that type text can only be used with Ctrl or Alt. KeySwitcher shortcuts don't work while this window is open.
+Дії	Actions
+Перетворити останнє слово	Convert last word
+Також скасовує щойно зроблене автовиправлення	Also undoes an automatic fix that was just made
+Перетворити всю фразу	Convert whole phrase
+Усі щойно набрані поспіль слова не в тій розкладці, а не лише останнє	All the words just typed in a row in the wrong layout, not only the last one
+Перетворити виділений текст	Convert selected text
+Виділіть текст у будь-якій програмі й натисніть комбінацію	Select text in any app and press the combination
+Перемкнути режим	Switch mode
+Автоматичний (або підказка) ↔ ручний	Automatic (or suggest) ↔ manual
+Транслітерувати виділене	Transliterate selection
+Кирилиця латиницею за правилами КМУ 2010: Шевченко Олександр → Shevchenko Oleksandr	Cyrillic to Latin by the official Ukrainian 2010 rules, for example Shevchenko Oleksandr
+Змінити регістр виділеного	Change case of selection
+Повторні натискання: малі → ВЕЛИКІ → Як у реченні	Press repeatedly: lowercase → UPPERCASE → Sentence case
+Перетворити буфер обміну	Convert clipboard
+Скопійований текст перетворюється на іншу розкладку й лишається в буфері	Copied text is converted to the other layout and stays on the clipboard
+Мова однією клавішею	Language with one key
+Лівий Ctrl — англійська, правий Ctrl — кирилиця	Left Ctrl for English, right Ctrl for Cyrillic
+Окреме натискання Ctrl одразу вмикає потрібну мову, а не наступну по колу	Pressing Ctrl on its own turns on that language directly instead of the next one in the list
+CapsLock перемикає мову	Caps Lock switches language
+Натискання CapsLock вмикає наступну мову. Великі літери — Shift+CapsLock	Pressing Caps Lock turns on the next language. For capitals, use Shift+Caps Lock
+Без клавіші Pause	Without the Pause key
+Подвійний Shift	Double Shift
+Два швидкі натискання Shift перетворюють останнє слово — зручно на ноутбуках без Pause	Pressing Shift twice quickly converts the last word, handy on laptops without a Pause key
+Очистити: {0}	Clear: {0}
+Мої слова	My words
+Назви, прізвища, терміни, яких немає в словнику. Набрані правильно — не змінюються, набрані не в тій розкладці — виправляються. Слово потрапляє сюди й саме, якщо ви двічі перетворили його гарячою клавішею.	Names, surnames and terms that aren't in the dictionary. Typed correctly, they stay as they are; typed in the wrong layout, they're fixed. A word is also added here automatically if you convert it twice with a shortcut.
+Крім того, діє корпоративний глосарій: {0}.	The company glossary also applies: {0}.
+слово	word
+слова	words
+слів	words
+Слово, наприклад ДТЕК	A word, for example DTEK
+Не виправляти	Never fix
+Ці слова ніколи не виправляються автоматично. Сюди також потрапляє слово, автовиправлення якого ви скасували.	These words are never fixed automatically. A word is also added here when you undo its automatic fix.
+Слово, яке не чіпати	A word to leave alone
+Програми	Apps
+У цих програмах автоматичне виправлення вимкнене (гарячі клавіші працюють).	Automatic fixing is off in these apps (shortcuts still work).
+Назва процесу, наприклад code.exe	Process name, for example code.exe
+Вибрати з відкритих…	Choose from open apps…
+Додати	Add
+Список порожній	The list is empty
+Видалити {0}	Delete {0}
+Оберіть програму	Choose an app
+Запущені програми	Running apps
+Скасувати	Cancel
+Встановлено адміністратором	Set by your administrator
+Мова для програми	Language per app
+Коли вікно цієї програми стає активним, розкладка перемикається на задану мову: наприклад, консоль і редактор коду — завжди англійська.	When this app's window becomes active, the layout switches to the chosen language: for example, always English in a terminal or code editor.
+Програма, наприклад code.exe	App, for example code.exe
+Мова	Language
+Частину налаштувань задав адміністратор вашої організації. Вони позначені написом «{0}», і змінити їх тут не можна.	Some settings are managed by your organization's administrator. They're marked "{0}" and can't be changed here.
+Перенесення налаштувань	Transfer settings
+Зберегти у файл…	Save to file…
+Експорт	Export
+Мої слова, винятки, програми, мови програм, гарячі клавіші й корпоративний глосарій — в один файл	My words, exclusions, apps, app languages, shortcuts and the company glossary in one file
+Відкрити файл…	Open file…
+Імпорт	Import
+Слова й винятки з файла додаються до ваших, гарячі клавіші замінюються. Перед змінами буде показано, що зміниться	Words and exclusions from the file are added to yours, shortcuts are replaced. You'll see what changes before anything is applied
+Оновлення	Updates
+\\\\сервер\\KeySwitcher	\\\\server\\KeySwitcher
+Тека з оновленнями	Updates folder
+Локальна чи мережева тека, де лежать version.txt і MSI нової версії. Програма заглядає туди при запуску й раз на добу; інтернет не потрібен	A local or network folder with version.txt and the MSI of the new version. KeySwitcher checks it at startup and once a day; no internet needed
+Перевірити	Check
+Перевірити зараз	Check now
+Встановлено версію {0}	Installed version: {0}
+Перевіряю…	Checking…
+Нових версій немає	No new versions
+Експорт налаштувань KeySwitcher	Export KeySwitcher settings
+Налаштування KeySwitcher (*.json)|*.json	KeySwitcher settings (*.json)|*.json
+KeySwitcher-налаштування.json	KeySwitcher-settings.json
+Налаштування збережено у файл:\n{0}	Settings saved to file:\n{0}
+Не вдалося зберегти файл: {0}	Couldn't save the file: {0}
+Імпорт налаштувань KeySwitcher	Import KeySwitcher settings
+Налаштування KeySwitcher (*.json)|*.json|Усі файли (*.*)|*.*	KeySwitcher settings (*.json)|*.json|All files (*.*)|*.*
+файл завеликий для налаштувань	the file is too large for settings
+Не вдалося прочитати файл: {0}	Couldn't read the file: {0}
+KeySwitcher — імпорт	KeySwitcher import
+{0}\n\nЗастосувати?	{0}\n\nApply?
+Сніпет не збережено: набраний текст буде втрачено. Закрити вікно?	The snippet is not saved: the typed text will be lost. Close the window?
+{0} Попереднє значення залишено.	{0} The previous value is kept.
+Префікс — від одного до трьох знаків без пробілів	The prefix must be one to three characters without spaces
+Префікс «{0}» не спрацює: його знаки мають набиратися клавішами літер, цифр чи ; ' [ ] , . / - в одній розкладці. Наприклад, ;	The prefix "{0}" will not work: its characters must be typed with letter, digit or ; ' [ ] , . / - keys in one layout. For example, ;
+Слів: {0}	Words: {0}
+Видалити	Remove
+Вимкнути	Turn off
+Увімкнути	Turn on
+Вибрати	Select
+Звіт для підтримки KeySwitcher	KeySwitcher support report
+Текстовий файл (*.txt)|*.txt	Text file (*.txt)|*.txt
+Звіт збережено у файл:\n{0}\nПередайте його адміністратору чи тому, хто підтримує програму. Програма сама нікуди його не надсилає.	The report was saved to:\n{0}\nPass it to your administrator or whoever supports the program. The program itself does not send it anywhere.

@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Власні елементи керування не призначені для дизайнера форм. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Г4: build.ps1 -UiAccess (лише з підписом) вмикає маніфест з uiAccess="true". -->
+    <ApplicationManifest Condition="'$(UiAccess)' == 'true'">app.uiaccess.manifest</ApplicationManifest>
+    <!-- Значок exe: генерується з UI/AppLogo.cs тестом IconExport (змінна KS_ICO_OUT), комітиться. -->
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RootNamespace>KeySwitcher</RootNamespace>
+    <AssemblyName>KeySwitcher</AssemblyName>
+    <Version>1.8.1</Version>
+    <Product>KeySwitcher</Product>
+    <!-- Пам'ять: трей-застосунку не потрібен фоновий збирач сміття; купа тримається щільніше. -->
+    <!-- Правила безпеки вбудованих аналізаторів .NET (CA2xxx, CA3xxx, CA5xxx) увімкнені всі; збірка має бути без попереджень. -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\dict\*.txt" LogicalName="KeySwitcher.dict.%(Filename).txt" />
+    <EmbeddedResource Include="Resources\forms\*.bloom" LogicalName="KeySwitcher.forms.%(Filename).bloom" />
+    <EmbeddedResource Include="Resources\keysy.png" LogicalName="KeySwitcher.keysy.png" />
+    <EmbeddedResource Include="Resources\l10n\*.txt" LogicalName="KeySwitcher.l10n.%(Filename).txt" />
+    <EmbeddedResource Include="Resources\guide\*.html" LogicalName="KeySwitcher.guide.%(Filename).html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="KeySwitcher.Tests" />
+  </ItemGroup>
+
+</Project>

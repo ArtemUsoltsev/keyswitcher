@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bloom binary
+
+# Знімок для передачі на перевірку (git archive): без робочих нотаток автора.
+CLAUDE.md export-ignore
+TRAINER.md export-ignore
+IDEAS.md export-ignore
+ACCURACY-TASK.md export-ignore
+SPEC.md export-ignore
+reports/ export-ignore

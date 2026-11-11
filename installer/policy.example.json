@@ -1,0 +1,19 @@
+// Приклад налаштувань від адміністратора для KeySwitcher.
+// Покласти як %ProgramData%\KeySwitcher\policy.json (C:\ProgramData\KeySwitcher\policy.json).
+// Опис формату — README, розділ «Налаштування від адміністратора». Коментарі // дозволені.
+{
+  // Типові значення: застосовуються один раз, далі користувач може їх змінити.
+  // Списки доповнюють список користувача.
+  "defaults": {
+    "ExcludedProcesses": ["1cv8.exe", "1cv8c.exe"],
+    "ProcessLanguages": { "cmd.exe": "en", "powershell.exe": "en", "WindowsTerminal.exe": "en", "devenv.exe": "en" },
+    "ShowLayoutIndicator": true
+  },
+
+  // Заблоковані значення: діють завжди, у вікні налаштувань позначені «Встановлено адміністратором».
+  "locked": {
+    "RussianEnabled": false,
+    "FixSingleWordBeforeEnter": false,
+    "UpdateFolder": "\\\\fileserver\\Software\\KeySwitcher"
+  }
+}

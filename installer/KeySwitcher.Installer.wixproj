@@ -1,0 +1,14 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!--
+    Інсталятор MSI. Збирає scripts\build.ps1 після publish у dist\ (окремо: dotnet build installer -p:Version=1.2.0).
+    WiX 5 (ліцензія MS-RL) завантажується з NuGet під час першої збірки.
+  -->
+  <PropertyGroup>
+    <OutputName>KeySwitcher</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <Version Condition="'$(Version)' == ''">1.0.0</Version>
+    <DistDir Condition="'$(DistDir)' == ''">$(MSBuildThisFileDirectory)..\dist</DistDir>
+    <DefineConstants>Version=$(Version);DistDir=$(DistDir);IconFile=$(MSBuildThisFileDirectory)..\src\KeySwitcher\Resources\app.ico</DefineConstants>
+    <SuppressValidation>false</SuppressValidation>
+  </PropertyGroup>
+</Project>

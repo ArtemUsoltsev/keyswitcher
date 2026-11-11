@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeySwitcher: user guide</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5b6470; --line: #e3e6ea;
+  --accent: #0b5cad; --accent-soft: #e4effb; --code: #eef0f3; --warn: #8a5300; --warn-soft: #fbf0dc; --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181c; --card: #1e2227; --text: #e8eaed; --muted: #a0a8b3; --line: #2e343b;
+    --accent: #6aa9ec; --accent-soft: #1d3046; --code: #2a2f35; --warn: #e5b45c; --warn-soft: #362a14; --on-accent: #0b1a2b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 44px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+p { margin: 8px 0; }
+a { color: var(--accent); }
+.lead { color: var(--muted); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+.toc { columns: 2; column-gap: 32px; padding-left: 20px; margin: 0; }
+.toc li { margin: 2px 0; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+kbd { font-family: inherit; font-size: 13px; font-weight: 600; background: var(--code); border: 1px solid var(--line);
+  border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; white-space: nowrap; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 13px; background: var(--code); padding: 0 4px; border-radius: 4px; }
+.note { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.prompt { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; }
+.prompt pre { margin: 0; padding: 16px 20px; white-space: pre-wrap; font: 14px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.prompt .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 600; }
+button { font: inherit; font-size: 13px; font-weight: 600; color: var(--on-accent); background: var(--accent); border: 0;
+  border-radius: 6px; padding: 5px 14px; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+ol.steps > li, ul > li { margin: 4px 0; }
+ul, ol { padding-left: 22px; }
+@media (max-width: 640px) { .toc { columns: 1; } h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>KeySwitcher: user guide</h1>
+<p class="lead">KeySwitcher fixes words typed in the wrong keyboard layout: <code>ghbdsn</code> becomes <code>привіт</code>, <code>руддщ</code> becomes <code>hello</code>. It works with English, Ukrainian and Russian. The program sends nothing to the internet and does not store the text you type.</p>
+
+<div class="card">
+<b>Contents</b>
+<ol class="toc">
+<li><a href="#start">Quick start</a></li>
+<li><a href="#modes">Operating modes</a></li>
+<li><a href="#keys">Shortcuts</a></li>
+<li><a href="#auto">What is fixed automatically</a></li>
+<li><a href="#undo">How to undo a fix</a></li>
+<li><a href="#words">My words and exclusions</a></li>
+<li><a href="#copilot">A company dictionary with Copilot</a></li>
+<li><a href="#snippets">Snippets</a></li>
+<li><a href="#languages">Languages and switching</a></li>
+<li><a href="#apps">Apps and language per app</a></li>
+<li><a href="#tray">Tray menu</a></li>
+<li><a href="#settings">All settings</a></li>
+<li><a href="#diagnostics">Why it didn't work</a></li>
+<li><a href="#storage">Where settings are stored</a></li>
+<li><a href="#admin">For administrators</a></li>
+<li><a href="#privacy">Privacy</a></li>
+</ol>
+</div>
+
+<h2 id="start">1. Quick start</h2>
+<ol class="steps">
+<li>Start KeySwitcher. An icon showing the language (EN, UA or RU) appears next to the clock. In Windows 11 it may first be hidden under the <kbd>^</kbd> arrow; you can drag it onto the taskbar.</li>
+<li>Type as usual. When a word is typed in the wrong layout, it is fixed automatically after you press Space, and the layout switches.</li>
+<li>Don't want the fix? Press <kbd>Pause</kbd> (or <kbd>Backspace</kbd>) right away: the word returns to what you typed.</li>
+<li>The program didn't fix a word? Press <kbd>Pause</kbd> and the last word is converted manually. On a laptop without <kbd>Pause</kbd>, press <kbd>Shift</kbd> twice quickly.</li>
+</ol>
+<p>Settings: right-click the icon → "Settings…". Double-clicking the icon turns automatic mode on and off.</p>
+
+<h2 id="modes">2. Operating modes</h2>
+<table>
+<tr><th>Mode</th><th>What happens</th></tr>
+<tr><td><b>Automatic</b> (default)</td><td>A word typed in the wrong layout is fixed automatically after Space, Enter, Tab or a punctuation mark.</td></tr>
+<tr><td><b>Suggest</b></td><td>Nothing changes on its own: a small tooltip with the corrected word appears next to the cursor, <kbd>Tab</kbd> accepts it, any other key dismisses it.</td></tr>
+<tr><td><b>Manual</b></td><td>The program fixes nothing on its own, only with shortcuts.</td></tr>
+</table>
+<p>Choose the mode in the tray menu or in "Settings → General". <kbd>Ctrl</kbd>+<kbd>Pause</kbd> or a double-click on the icon switches between automatic (or suggest) and manual.</p>
+
+<h2 id="keys">3. Shortcuts</h2>
+<p>Default combinations. You can change each one in "Settings → Shortcuts": click the field and press a new combination using <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd>. The <kbd>Win</kbd> key is not supported.</p>
+<table>
+<tr><th>Combination</th><th>Action</th></tr>
+<tr><td><kbd>Pause</kbd> or <kbd>Shift</kbd> twice</td><td>Convert the last word. Right after an automatic fix, undo it.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Pause</kbd></td><td>Convert the whole phrase you just typed, not only the last word.</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Pause</kbd></td><td>Convert the selected text in any app.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Pause</kbd></td><td>Switch the mode: automatic (or suggest) ↔ manual.</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Pause</kbd></td><td>Transliterate the selection using the official Ukrainian 2010 rules: <code>Шевченко Олександр</code> → <code>Shevchenko Oleksandr</code>.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Pause</kbd></td><td>Change the case of the selection; repeated presses cycle: lowercase → UPPERCASE → Sentence case.</td></tr>
+<tr><td>not assigned</td><td>Convert the text on the clipboard: the copied text is converted to the other layout and stays on the clipboard. The same is available in the tray menu.</td></tr>
+</table>
+<p>You can also turn on (on the "Shortcuts" page):</p>
+<ul>
+<li><b>Language with one key</b>: pressing the left <kbd>Ctrl</kbd> on its own turns on English, the right one turns on Cyrillic.</li>
+<li><b>Caps Lock switches language</b>: <kbd>CapsLock</kbd> turns on the next language, and capital letters are typed with <kbd>Shift</kbd>+<kbd>CapsLock</kbd>.</li>
+<li><b>Double Shift</b> is on by default; turn it off if it gets in the way.</li>
+</ul>
+
+<h2 id="auto">4. What is fixed automatically</h2>
+<ul>
+<li><b>Words in the wrong layout</b>: using dictionaries of 100,000 words for each language, word forms, and a "looks like a word" check. New and rare words too: <code>ltrjkjybpfwsz</code> → <code>деколонізація</code>.</li>
+<li><b>Short words before a fixed one</b>: <code>z yt pyf.</code> → <code>я не знаю</code>. One-letter words are not touched on their own, only together with neighboring words.</li>
+<li><b>The word before Enter and Tab</b>: the last word of a chat message or of a line in a document. A single word on a line before Enter is never touched, because that is how passwords are typed (you can turn this on, but be careful).</li>
+<li><b>Marks at the edges of a word</b>: <code>руддщЖ</code> → <code>hello:</code>, <code>hjpl/</code> → <code>розд.</code></li>
+<li><b>Acronyms in capitals</b>: <code>PDF</code>, <code>KPI</code>, <code>ЗСУ</code>, <code>США</code>, from the built-in list and from your words. Other words in capital letters are never touched.</li>
+<li><b>Accidental Caps Lock</b>: <code>пРИВІТ</code> → <code>Привіт</code>, and Caps Lock is turned off.</li>
+<li><b>Two capitals at the start</b>: <code>ПРивіт</code> → <code>Привіт</code>, if Shift was released too late. Names that are not in the dictionary (<code>OAuth</code>, <code>FFmpeg</code>) stay as they are.</li>
+<li><b>Names with capitals inside</b>: <code>ПшеРги</code> → <code>GitHub</code>, <code>ЗщцукІрудд</code> → <code>PowerShell</code>, if every part is a dictionary word.</li>
+<li><b>Technical words</b>: <code>реезі</code> → <code>https</code>, <code>оіщт</code> → <code>json</code>; typed correctly, they are not changed.</li>
+<li><b>Words with a bracket and a mark</b>: <code>(eqfcybrb)?</code> → <code>(учасники),</code>.</li>
+<li><b>Words you have already typed</b>: a word that is not in the dictionary (a name, a term), typed twice and kept, is fixed until the end of the session if you type it in the wrong layout. This is remembered only until you exit the program.</li>
+<li><b>A single typo</b> in a long word typed in the wrong layout does not get in the way either.</li>
+</ul>
+<p>Not fixed: words with digits, addresses, file paths, mixed-case words that are not in the dictionary, password fields, apps on the exclusion list, full-screen games and presentations.</p>
+
+<h2 id="undo">5. How to undo a fix</h2>
+<ul>
+<li><kbd>Pause</kbd> (or <kbd>Shift</kbd> twice) right after a fix returns the word to what you typed. The word goes to the "Never fix" list and will not be touched automatically again. To remove it from there, go to "Settings → Dictionary and exclusions".</li>
+<li><kbd>Backspace</kbd> right after an automatic fix also returns the word (you can turn this off).</li>
+<li>If the program keeps getting in the way in one app, use the tray menu → "Don't correct in this app".</li>
+<li>To turn everything off temporarily, use the tray menu → "Pause" for 15 minutes, an hour, or until the app restarts.</li>
+</ul>
+
+<h2 id="words">6. My words and exclusions</h2>
+<p>"Settings → Dictionary and exclusions". There are three lists here:</p>
+<table>
+<tr><th>List</th><th>What it does</th><th>What it is for</th></tr>
+<tr><td><b>My words</b></td><td>Typed correctly, a word stays unchanged. Typed in the wrong layout, it is fixed even if the word is not in the dictionary.</td><td>Company names, acronyms, surnames, terms: <code>ДТЕК</code>, <code>ЦЕНЕРГО</code>, <code>SAP</code>, <code>дебрифінг</code>.</td></tr>
+<tr><td><b>Never fix</b></td><td>The word is never fixed automatically.</td><td>Codes, nicknames, words that the program wrongly considers typed in the wrong layout.</td></tr>
+<tr><td><b>Apps</b></td><td>Automatic fixing is off in these apps (shortcuts still work).</td><td>Code editors, the console, games.</td></tr>
+</table>
+<h3>How to add words</h3>
+<ul>
+<li><b>One at a time</b>: type the word in the field below the list and press Enter or "Add".</li>
+<li><b>A whole list</b>: copy a list (words separated by new lines, commas or semicolons) and click "Paste list" or press <kbd>Ctrl</kbd>+<kbd>V</kbd> in the field. Duplicates are skipped.</li>
+<li><b>Automatically</b>: if you convert a word with a shortcut twice and keep typing, it is added to "My words" by itself.</li>
+</ul>
+<p>Case does not matter: <code>дтек</code> and <code>ДТЕК</code> are the same word. Phrases are added word by word.</p>
+
+<h2 id="copilot">7. A company dictionary with Copilot</h2>
+<p>Most of the words the program does not know are in work documents: acronyms, names of systems and departments, internal terms. Collecting them by hand takes a long time. If you have Microsoft 365 Copilot with access to SharePoint, OneDrive and Teams documents, it can do this for you.</p>
+<ol class="steps">
+<li>Open Microsoft 365 Copilot (in the browser, in Teams, or in the Microsoft 365 app) in the mode that works with your work data (<b>Work</b>), not the web.</li>
+<li>Copy the prompt below with the "Copy" button and paste it into Copilot.</li>
+<li>When Copilot replies, copy only the list of words (the contents of the code block).</li>
+<li>Review the list: remove ordinary words and anything you don't need.</li>
+<li>KeySwitcher → "Settings → Dictionary and exclusions" → under the "My words" list, click "Paste list".</li>
+<li>To get more words, send Copilot the second prompt (the "continuation") once or several times, and then paste those lists too.</li>
+</ol>
+
+<div class="prompt">
+<div class="bar"><span>Prompt for Copilot</span><button type="button" data-copy="p1">Copy</button></div>
+<pre id="p1">I need a list of special words from our work documents for a program that fixes words typed in the wrong keyboard layout. It already knows ordinary words; it only lacks our internal ones.
+
+Go through as many of the documents available to me as you can: SharePoint and OneDrive files, team site pages, Teams messages and chats, presentations, spreadsheets. Cover different departments and projects, not just a few recent files. The documents may be in Ukrainian and in English.
+
+Find words that are not in an ordinary Ukrainian or English dictionary but that we use often:
+- acronyms and abbreviations (for example, ДТЕК, ЦЕНЕРГО, ОСР, KPI, SLA);
+- names of companies, departments, facilities, projects, products and internal systems;
+- professional terms and industry jargon;
+- English words and names that we write in Latin letters in the middle of Ukrainian text (for example, SAP, Jira, onboarding);
+- unusual surnames and geographic names that often appear in the documents.
+
+Selection rules:
+- only words that appear in at least two different documents;
+- do not include ordinary, commonly used words, even if there are many of them;
+- do not include words with digits, addresses, links, emails or codes;
+- split a phrase into separate words and keep only the unusual ones;
+- write each word exactly as it is written in the documents (acronyms in capitals; Cyrillic words stay in Cyrillic, Latin words stay in Latin);
+- no duplicates.
+
+Answer format: one code block with each word on its own line. No numbering, headings, explanations, commas or periods. After the code block, state in one sentence how many words you found and which sources you reviewed.
+
+Find up to 300 words, the most frequent first.</pre>
+</div>
+
+<div class="prompt">
+<div class="bar"><span>Continuation (send in the same conversation)</span><button type="button" data-copy="p2">Copy</button></div>
+<pre id="p2">Continue: find up to 300 more such words from other documents, departments and projects that are not in the previous lists. Use the same selection rules and the same format: one code block, one word per line, no explanations. Write the words exactly as they appear in the documents (Cyrillic stays Cyrillic).</pre>
+</div>
+
+<div class="prompt">
+<div class="bar"><span>Variant for a single folder or site</span><button type="button" data-copy="p3">Copy</button></div>
+<pre id="p3">Go through all the documents on the SharePoint site "SITE NAME" (or in the folder "FOLDER NAME") and compile a list of special words for a keyboard layout switcher program: acronyms, names of systems, departments, facilities and projects, professional terms, English names in Latin letters. The documents may be in Ukrainian and in English. Only words that are not in an ordinary dictionary. No words with digits, no addresses or codes. Write the words exactly as they are in the documents (Cyrillic stays Cyrillic). Format: one code block, one word per line, no numbering or explanations.</pre>
+</div>
+
+<div class="note"><b>Why you should review the list.</b> In one request Copilot sees only some of the documents and can make mistakes: include an ordinary word or miss a rare one. Ordinary words in "My words" do no harm, but they are not needed either. The list may contain more personal or sensitive items (colleagues' names, client names) than you need, so keep only what you really type.</div>
+<div class="note"><b>Where this dictionary is stored.</b> "My words" is a personal list of your Windows account (see <a href="#storage">section 14</a>). For everyone to get the dictionary at once, an administrator can put the same list into the company glossary (see <a href="#admin">section 15</a>).</div>
+
+<h2 id="snippets">8. Snippets</h2>
+<p>A snippet expands a short abbreviation into full text: type <code>;адр</code> and press Space, and the full address appears. The text can span several lines. A short single-line snippet can be undone with <kbd>Backspace</kbd>; a long or multi-line one is pasted through the clipboard, and <kbd>Backspace</kbd> after it deletes just one character.</p>
+<ul>
+<li>"Settings → Snippets" → add an abbreviation (without the prefix, for example <code>адр</code>) and the text.</li>
+<li>The prefix is <code>;</code> by default and can be changed. An abbreviation works in the layout in which it was typed.</li>
+</ul>
+
+<h2 id="languages">9. Languages and switching</h2>
+<ul>
+<li>English and Ukrainian are always on. Russian is turned on on the "Languages" page.</li>
+<li>A word typed in the Russian layout is fixed even when Russian is turned off.</li>
+<li><b>Primary Cyrillic language</b> is where to switch a word that fits both Ukrainian and Russian equally well.</li>
+<li><b>Show language next to the cursor</b>: after a switch, EN, UA or RU briefly appears next to the text cursor (you can turn this off).</li>
+<li><b>Interface language</b> ("General" page): Auto, Ukrainian, English. It changes after a restart.</li>
+</ul>
+
+<h2 id="apps">10. Apps and language per app</h2>
+<ul>
+<li><b>Exclusions</b>: "Dictionary and exclusions → Apps" or the tray menu → "Don't correct in this app". Some apps (code editors, the console) are added there right after installation; the ones you remove do not come back.</li>
+<li><b>Language per app</b> ("Languages" → "Language per app"): when you switch to that app, the set language is turned on. For example, the console and the code editor are always in English.</li>
+<li><b>Full screen</b>: in games and during slide shows, automatic fixing turns off by itself.</li>
+</ul>
+
+<h2 id="tray">11. Tray menu</h2>
+<p>Right-click the language icon:</p>
+<ul>
+<li>mode: automatic, suggest, manual;</li>
+<li>convert selected text, transliterate, change case, convert the clipboard;</li>
+<li>pause for 15 minutes, an hour, or until the app restarts; resume;</li>
+<li>don't correct in this app (the app that was active before you opened the menu);</li>
+<li>start with Windows;</li>
+<li>settings, the log folder, this guide, "About", exit.</li>
+</ul>
+
+<h2 id="settings">12. All settings</h2>
+<table>
+<tr><th>Page</th><th>What is there</th></tr>
+<tr><td>General</td><td>Operating mode; start with Windows; language next to the cursor; interface language; minimum word length; fixing of Caps Lock and two capitals; fixing before Enter and Tab (and, with care, a single word); preceding short words; Backspace undo; pause in full screen; fix notifications: a quiet sound and a highlighted icon.</td></tr>
+<tr><td>Languages</td><td>Russian; primary Cyrillic language; language per app.</td></tr>
+<tr><td>Shortcuts</td><td>All actions from <a href="#keys">section 3</a>; language with one key (left and right Ctrl); Caps Lock switches language; double Shift.</td></tr>
+<tr><td>Dictionary and exclusions</td><td>My words; Never fix; Apps.</td></tr>
+<tr><td>Snippets</td><td>Turning them on, the prefix, the list of snippets.</td></tr>
+<tr><td>Diagnostics</td><td>Why it didn't work; statistics of fixes and undos by rule.</td></tr>
+<tr><td>Transfer and updates</td><td>Export and import of settings to a file; the updates folder.</td></tr>
+<tr><td>About</td><td>Version, how many words were fixed, licenses.</td></tr>
+</table>
+<p>Changes take effect immediately; there is no Save button. Settings marked "Set by your administrator" cannot be changed.</p>
+
+<h2 id="diagnostics">13. Why it didn't work</h2>
+<p>"Settings → Diagnostics" shows the 20 most recent decisions: when, in which app, what happened and why, for example "word is in the dictionary", "capitals not in the acronym list", "app is excluded". The words themselves are not shown. If a company word is constantly not fixed, add it to "My words".</p>
+<p>Below that are statistics by rule: how many fixes each one made and how many you undid. A rule that is often undone is applied more carefully by the program itself.</p>
+<p>If something is not working right, the <b>"Support report"</b> button at the bottom of the page saves a text file with the program and Windows versions, layouts, settings, counters and the end of the log. It contains no words from your lists, no snippets and no typed text. The program does not send it anywhere: pass the file to your administrator yourself.</p>
+<p>After a serious error KeySwitcher starts itself again and tells you so next to the tray icon. If the error happened right after startup, the program does not restart, to avoid looping, and starts at your next Windows sign-in.</p>
+
+<h2 id="storage">14. Where settings are stored</h2>
+<p>Settings, "My words", exclusions and snippets are <b>separate for each Windows user</b>. If several people use a computer, each has their own settings and their own dictionary. KeySwitcher writes nothing to the program folder (Program Files), so no administrator rights are needed to run it.</p>
+<table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Settings, My words, Never fix, apps</td><td><code>%AppData%\KeySwitcher\settings.json</code></td></tr>
+<tr><td>Snippets</td><td><code>%AppData%\KeySwitcher\snippets.json</code></td></tr>
+<tr><td>Fix counters (numbers only)</td><td><code>%AppData%\KeySwitcher\stats.json</code></td></tr>
+<tr><td>Activity log (without typed text)</td><td><code>%AppData%\KeySwitcher\log.txt</code></td></tr>
+<tr><td>The program itself</td><td><code>C:\Program Files\KeySwitcher\</code> (read-only)</td></tr>
+<tr><td>Policy and glossary from the administrator</td><td><code>%ProgramData%\KeySwitcher\</code> (shared by everyone, changed by the administrator)</td></tr>
+</table>
+<p><code>%AppData%</code> is <code>C:\Users\&lt;name&gt;\AppData\Roaming</code>, the standard Windows location for program settings. In a corporate network with roaming profiles, this folder moves with the user to another computer. To move settings manually, use "Transfer and updates → Export", and on the other computer "Import".</p>
+
+<h2 id="admin">15. For administrators</h2>
+<ul>
+<li><b>Company glossary</b>: the file <code>%ProgramData%\KeySwitcher\glossary.txt</code> (or <code>glossary.txt</code> next to the exe), one word per line, <code>#</code> starts a comment. These words apply to all users of the computer in the same way as "My words". It is convenient to put a reviewed list collected by Copilot here (<a href="#copilot">section 7</a>). It is read at startup.</li>
+<li><b>Policy</b>: <code>%ProgramData%\KeySwitcher\policy.json</code> sets default values (<code>defaults</code>) and locks settings (<code>locked</code>). An example is <code>installer/policy.example.json</code> in the program's source code. Files in <code>%ProgramData%\KeySwitcher</code> apply only if only administrators can change them (the MSI creates the folder with such permissions).</li>
+<li><b>Updates</b>: specify a network folder with <code>version.txt</code> and the MSI; <code>version.txt</code> must contain a <code>sha256:</code> line with the MSI checksum (the build script writes it), otherwise the update is not installed. The program checks the folder at startup and once a day and offers to update. No internet is needed.</li>
+<li><b>Installation</b>: the MSI installs the program into Program Files; the <code>AUTOSTART=1</code> parameter turns on autostart for all users.</li>
+</ul>
+
+<h2 id="privacy">16. Privacy</h2>
+<ul>
+<li>KeySwitcher does not connect to the internet (except the network updates folder, if an administrator has set one).</li>
+<li>Typed text is not written to disk or to the log. Only settings, your word lists and counters are stored.</li>
+<li>The program fixes nothing in password fields.</li>
+</ul>
+
+</main>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.getAttribute('data-copy')).innerText;
+    var done = function () { var t = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = t; }, 1500); };
+    var fallback = function () {
+      var area = document.createElement('textarea'); area.value = text; document.body.appendChild(area);
+      area.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(area);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+# Г7: сторінки «Діагностика», «Сніпети», «Про програму», знайомство. Рядок: український текст<TAB>English text.
+Чому не спрацювало	Why it didn't work
+Останні {0} рішень щодо набраних слів: що сталося і чому. Самих слів тут немає — лише час, програма й причина. Список живе лише в пам'яті й зникає після виходу з програми.	The last {0} decisions about typed words: what happened and why. The words themselves aren't shown, only the time, app, and reason. The list is kept in memory only and is cleared when you exit the app.
+Час	Time
+Програма	App
+Результат	Result
+Причина	Reason
+Поки що порожньо. Наберіть кілька слів у будь-якій програмі — тут з'явиться, що з ними сталося.	Nothing here yet. Type a few words in any app, and you'll see here what happened to them.
+Останні рішення	Recent decisions
+Виправлення за правилами	Fixes by rule
+Скільки автовиправлень зроблено за кожним правилом і скільки з них ви скасували клавішею Pause чи Backspace. Велика частка скасувань показує, яке правило помиляється. Лише числа, рахуємо з {0}.	How many automatic fixes each rule made and how many of them you undid with Pause or Backspace. A high undo rate shows which rule gets it wrong. Numbers only, counted since {0}.
+Правило	Rule
+Виправлено	Fixed
+Скасовано	Undone
+Частка скасувань	Undo rate
+Скинути	Reset
+Скинути статистику	Reset statistics
+Обнулити лічильники за правилами. Загальне число виправлень на сторінці «Про програму» не зміниться	Set the per-rule counters to zero. The total number of fixes on the About page won't change
+Словник	Dictionary
+Схоже на слово (триграми)	Looks like a word (trigrams)
+Мої слова і глосарій	My words and glossary
+Попередні короткі слова	Preceding short words
+Рядок разом	Whole line
+Абревіатури	Acronyms
+Скорочення	Abbreviation
+Випадковий CapsLock	Accidental Caps Lock
+Виправлено {0} → {1}	Fixed {0} → {1}
+Не виправлено	Not fixed
+{0}; було: {1}	{0}; was: {1}
+гаряча клавіша	hotkey
+, слів: {0}	, {0} words
+, і попередні слова: {0}	, plus {0} preceding words
+ (слів: {0})	 ({0} words)
+за словником	by dictionary
+за моїми словами чи глосарієм	by my words or glossary
+схоже на слово (триграми)	looks like a word (trigrams)
+за списком абревіатур	by acronym list
+за списком скорочень	by abbreviation list
+кілька слів разом	several words together
+випадковий CapsLock	accidental Caps Lock
+скасовано	undone
+програму призупинено	app paused
+повний екран	full screen
+програма у виключеннях	app is excluded
+поле пароля	password field
+автоматику тут вимкнено	auto mode is off here
+ручний режим	manual mode
+словники ще завантажуються	dictionaries are still loading
+задовге слово	word too long
+єдине слово перед Enter чи Tab не чіпається	a single word before Enter or Tab is left as is
+перевірку перед Enter і Tab вимкнено	check before Enter and Tab is off
+коротке слово	short word
+слово є в словнику	word is in the dictionary
+великі літери поза списком абревіатур	capitals not in the acronym list
+мішаний регістр	mixed case
+цифри в слові	digits in the word
+знаки, адреса чи шлях	symbols, address, or path
+слово у винятках	word is in exceptions
+слово з моїх слів чи глосарію	word from my words or glossary
+скорочення мови набору	abbreviation in the typing language
+в обох розкладках однакове	same in both layouts
+схоже на слово мови набору	looks like a word in the typing language
+неясно, яка мова	language unclear
+не схоже на слово іншої мови	doesn't look like a word in another language
+Наберіть скорочення з префіксом, наприклад «;адр», і натисніть пробіл, Tab чи Enter — воно заміниться повним текстом. Розкладка неважлива: «;flh» теж спрацює. Backspace чи Pause одразу після цього повертає скорочення. У полях пароля, у виключених програмах і на паузі сніпети не діють.	Type an abbreviation with a prefix, such as “;addr”, and press Space, Tab, or Enter to replace it with the full text. The keyboard layout doesn't matter. Backspace or Pause right after that brings the abbreviation back. Snippets don't work in password fields, in excluded apps, or while paused.
+Сніпети	Snippets
+Розгортати скорочення в повний текст	Expand abbreviations into full text
+Префікс	Prefix
+Символи перед скороченням, щоб звичайні слова не розгорталися. Найкраще — знак, з якого слова не починаються	Characters typed before an abbreviation so ordinary words don't expand. A symbol that words don't start with works best
+Мої сніпети	My snippets
+Сніпет з таким скороченням уже є	A snippet with this abbreviation already exists
+{0} (+{1} ряд.)	{0} (+{1} more)
+Список порожній. Додайте перший сніпет нижче.	The list is empty. Add your first snippet below.
+Змінити {0}	Edit {0}
+Видалити {0}	Delete {0}
+Скорочення без префікса, наприклад адр	Abbreviation without the prefix, such as addr
+Повний текст. Може бути на кількох рядках	Full text. It can span several lines
+Додати	Add
+Скасувати	Cancel
+Зберегти	Save
+Вкажіть скорочення	Enter an abbreviation
+Вкажіть текст	Enter the text
+Скорочення (зміна сніпета)	Abbreviation (editing snippet)
+Текст	Text
+Створено Академією ДТЕК для хороших людей	Made by DTEK Academy for good people
+Проєкт повністю безкоштовний. Його можна вільно використовувати, змінювати й поширювати — жодних прав на нього ми не висуваємо (The Unlicense, суспільне надбання).	This project is completely free. You can use, modify, and share it freely — we claim no rights to it (The Unlicense, public domain).
+Ліцензія	License
+Вільне програмне забезпечення	Free software
+Текст ліцензії	License text
+Словники	Dictionaries
+Вбудовані частотні словники — не наші, ліцензія CC BY-SA 4.0. Поширюючи програму, залишайте цю згадку.	The built-in frequency dictionaries aren't ours; they're licensed under CC BY-SA 4.0. If you share the app, keep this attribution.
+Джерело	Source
+Умови ліцензії словників.	Dictionary license terms.
+Відкрити	Open
+Словоформи Hunspell	Hunspell word forms
+Фільтри словоформ (змінені версії) зі словників dict_uk (MPL 1.1), ru_RU © 1997–2008 О. І. Лебедєв (BSD) і SCOWL © 2000–2026 Kevin Atkinson. Повні умови — у файлі THIRD-PARTY-NOTICES.txt поруч із програмою.	Word-form filters (modified versions) from the dict_uk (MPL 1.1), ru_RU © 1997–2008 Alexander I. Lebedev (BSD) and SCOWL © 2000–2026 Kevin Atkinson dictionaries. Full terms are in THIRD-PARTY-NOTICES.txt next to the program.
+Кейсі ще нічого не виправляв	Keysy hasn't fixed anything yet
+Набирайте як звичайно: щойно слово потрапить не в ту розкладку, він його виправить.	Type as usual: as soon as a word lands in the wrong layout, Keysy will fix it.
+менше хвилини	less than a minute
+{0} хв	{0} min
+{0} год {1} хв	{0} h {1} min
+Кейсі виправив {0} слово	Keysy has fixed {0} word
+Кейсі виправив {0} слів	Keysy has fixed {0} words
+Кейсі виправив {0}	Keysy has fixed {0}
+Це приблизно {0}, які не довелося передруковувати. Рахуємо з {1}; самих слів програма не зберігає.	That's about {0} you didn't have to spend retyping. Counted since {1}; the app doesn't store the words themselves.
+Версія {0}  ·  перемикач розкладки EN / UA / RU	Version {0}  ·  EN / UA / RU layout switcher
+Привіт! Я Кейсі — виправляю слова, набрані не в тій розкладці.	Hi! I'm Keysy, and I fix words typed in the wrong layout.
+KeySwitcher — знайомство	Welcome to KeySwitcher
+Привіт! Я Кейсі	Hi! I'm Keysy
+Я виправляю слова, набрані не в тій розкладці: ghbdsn стає «привіт», а руддщ — «hello». Просто набирайте як звичайно, я спрацюю після пробілу.	I fix words typed in the wrong keyboard layout: type “hello” with the Ukrainian layout on, and I'll turn the gibberish back into “hello”. Just type as usual; I step in after you press Space.
+двічі Shift	Shift twice
+перетворити останнє слово або скасувати моє виправлення	convert the last word or undo my fix
+перетворити всю щойно набрану фразу	convert the whole phrase you just typed
+перетворити виділений текст	convert the selected text
+транслітерація: Шевченко → Shevchenko	transliterate the selection from Cyrillic to Latin letters
+регістр виділеного: малі, ВЕЛИКІ, Як у реченні	change the case of the selection: lower, UPPER, Sentence case
+Я живу в треї біля годинника: значок показує мову (EN, UA, RU), подвійне клацання вмикає ручний режим. У Windows 11 значок спершу ховається під стрілкою «^» — його можна перетягнути на панель завдань.	I live in the system tray next to the clock: the icon shows the language (EN, UA, RU), and double-clicking it turns on manual mode. In Windows 11 the icon is hidden under the “^” arrow at first — you can drag it to the taskbar.
+Зрозуміло	Got it
+Налаштування	Settings
+ або 	 or 
+Кейсі, талісман KeySwitcher	Keysy, the KeySwitcher mascot
+Вставити список	Paste list
+Повна інструкція	Full guide
+Інструкція	User guide
+Відкрити інструкцію	Open guide
+Усе, що вміє KeySwitcher: режими, гарячі клавіші, словник, сніпети, налаштування, де що зберігається.	Everything KeySwitcher can do: modes, hotkeys, dictionary, snippets, settings, and where data is stored.
+Слова компанії за допомогою Copilot	Company words with Copilot
+Microsoft 365 Copilot може сам зібрати абревіатури й терміни з ваших робочих документів. Готовий промпт і порядок дій — в інструкції, розділ «Словник компанії».	Microsoft 365 Copilot can collect abbreviations and terms from your work documents for you. A ready-made prompt and the steps are in the guide, section "Company dictionary".
+Звіт для підтримки	Support report
+Зберегти звіт для підтримки	Save support report
+Якщо щось працює не так	If something is not working right
+Файл із версією програми й Windows, розкладками, налаштуваннями, лічильниками й кінцем журналу. Слів зі списків, сніпетів і набраного тексту в ньому немає. Програма нікуди його не надсилає — передайте файл адміністратору самі	A file with the program and Windows versions, layouts, settings, counters and the end of the log. It contains no words from your lists, no snippets and no typed text. The program does not send it anywhere — pass the file to your administrator yourself

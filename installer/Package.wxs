@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  KeySwitcher: встановлення для всіх користувачів у Program Files.
+  Тихе встановлення:   msiexec /i KeySwitcher.msi /qn
+  Без автозапуску:      msiexec /i KeySwitcher.msi /qn AUTOSTART=0
+  Видалення:            msiexec /x KeySwitcher.msi /qn
+  Рядки латиницею: кодова сторінка MSI не завжди дружить із кирилицею.
+
+  S-05: вибір AUTOSTART запам'ятовується в HKLM\Software\KeySwitcher (Autostart) і при оновленні береться звідти,
+  якщо в командному рядку його не задано. Для старіших версій, які нічого не запам'ятовували, AUTOSTART=0
+  виводиться з того, що запису HKLM Run немає.
+  Запущені екземпляри (і в інших сеансах) закриває Restart Manager: MSIRMSHUTDOWN=1, програма виходить
+  на WM_ENDSESSION. Оновлення з самої програми передає KS_RELAUNCH=1 — тоді після встановлення нова версія
+  запускається від імені того, хто оновлював.
+  S-01: тека %ProgramData%\KeySwitcher (policy.json, glossary.txt) створюється з правами: Адміністратори й
+  SYSTEM — повний доступ, Користувачі — лише читання (спадкування від ProgramData вимкнено).
+  UpgradeCode не міняти.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="KeySwitcher"
+           Manufacturer="DTEK Academy"
+           Version="$(Version)"
+           UpgradeCode="898ed54f-0999-4d47-9de3-00ad2e2b6aca"
+           Scope="perMachine"
+           Compressed="yes">
+    <SummaryInformation Description="KeySwitcher: fixes words typed in the wrong keyboard layout (EN/UK/RU)" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of KeySwitcher is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Автозапуск для всіх користувачів (HKLM Run). AUTOSTART=0 — не вмикати; без значення — як було, інакше 1. -->
+    <Property Id="AUTOSTART" Secure="yes" />
+    <Property Id="AUTOSTART_SAVED" Secure="yes">
+      <RegistrySearch Id="AutostartSaved" Root="HKLM" Key="Software\KeySwitcher" Name="Autostart" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="AUTOSTART_RUN" Secure="yes">
+      <RegistrySearch Id="AutostartRunValue" Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="KeySwitcher" Type="raw" Bitness="always64" />
+    </Property>
+    <SetProperty Id="AUTOSTART" Action="KsAutostartFromSaved" Value="[AUTOSTART_SAVED]" After="AppSearch" Sequence="both"
+                 Condition="NOT AUTOSTART AND AUTOSTART_SAVED" />
+    <SetProperty Id="AUTOSTART" Action="KsAutostartFromOldRun" Value="0" After="KsAutostartFromSaved" Sequence="both"
+                 Condition="NOT AUTOSTART AND WIX_UPGRADE_DETECTED AND NOT AUTOSTART_RUN" />
+    <SetProperty Id="AUTOSTART" Action="KsAutostartDefault" Value="1" After="KsAutostartFromOldRun" Sequence="both"
+                 Condition="NOT AUTOSTART" />
+
+    <!-- Restart Manager закриває запущені KeySwitcher.exe, навіть якщо вони не відповідають. -->
+    <Property Id="MSIRMSHUTDOWN" Value="1" />
+
+    <Icon Id="app.ico" SourceFile="$(IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="app.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://unlicense.org/" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="KeySwitcher" />
+    </StandardDirectory>
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="ADMINDATAFOLDER" Name="KeySwitcher" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="KeySwitcher">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="AdminDataFolder" />
+    </Feature>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="AppExe" Bitness="always64">
+        <File Id="KeySwitcherExe" Source="$(DistDir)\KeySwitcher.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="KeySwitcher"
+                    Description="Fixes words typed in the wrong keyboard layout"
+                    WorkingDirectory="INSTALLFOLDER" Icon="app.ico" Advertise="yes" />
+        </File>
+      </Component>
+      <Component Id="License" Bitness="always64">
+        <File Id="LicenseTxt" Source="$(DistDir)\LICENSE.txt" KeyPath="yes" />
+      </Component>
+      <Component Id="ThirdPartyNotices" Bitness="always64">
+        <File Id="ThirdPartyNoticesTxt" Source="$(DistDir)\THIRD-PARTY-NOTICES.txt" KeyPath="yes" />
+      </Component>
+      <Component Id="Autostart" Bitness="always64" Condition="AUTOSTART = &quot;1&quot;">
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="KeySwitcher"
+                       Type="string" Value="&quot;[INSTALLFOLDER]KeySwitcher.exe&quot;" KeyPath="yes" />
+      </Component>
+      <!-- Запам'ятований вибір AUTOSTART для наступних оновлень. -->
+      <Component Id="AutostartChoice" Bitness="always64">
+        <RegistryValue Root="HKLM" Key="Software\KeySwitcher" Name="Autostart" Type="string" Value="[AUTOSTART]" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- %ProgramData%\KeySwitcher: читати можуть усі, змінювати — лише адміністратори (S-01). -->
+    <Component Id="AdminDataFolder" Directory="ADMINDATAFOLDER" Guid="6a5938b5-e806-4739-aab5-f4a87e26e185" Bitness="always64">
+      <CreateFolder>
+        <PermissionEx Sddl="O:BAG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)" />
+      </CreateFolder>
+    </Component>
+
+    <!-- Оновлення з програми (KS_RELAUNCH=1): запустити нову версію після встановлення. -->
+    <CustomAction Id="KsRelaunch" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]KeySwitcher.exe&quot; --after-update"
+                  Execute="immediate" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <Custom Action="KsRelaunch" After="InstallFinalize" Condition="KS_RELAUNCH = &quot;1&quot; AND NOT (REMOVE ~= &quot;ALL&quot;)" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>
