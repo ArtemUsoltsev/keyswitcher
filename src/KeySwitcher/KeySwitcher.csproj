@@ -16,7 +16,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <RootNamespace>KeySwitcher</RootNamespace>
     <AssemblyName>KeySwitcher</AssemblyName>
-    <Version>1.8.1</Version>
+    <Version>1.8.2</Version>
     <Product>KeySwitcher</Product>
     <!-- Пам'ять: трей-застосунку не потрібен фоновий збирач сміття; купа тримається щільніше. -->
     <!-- Правила безпеки вбудованих аналізаторів .NET (CA2xxx, CA3xxx, CA5xxx) увімкнені всі; збірка має бути без попереджень. -->

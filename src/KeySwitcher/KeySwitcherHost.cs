@@ -31,6 +31,9 @@ internal sealed partial class KeySwitcherHost : IEngineContext, IDisposable
     private bool _selectionBusy;
     private int _ticks;
     private long _lastReinstall;
+    // Час останнього введення (LASTINPUTINFO.dwTime), за яким хуки вже перевстановлювали.
+    private bool _reinstalledOnce;
+    private uint _reinstalledForInput;
 
     // Пароль у фокусі (за MSAA/UIA): обчислюється в UI-потоці на подію фокусу, читається з потоку хуків.
     private volatile bool _focusIsPassword;
@@ -518,44 +521,29 @@ internal sealed partial class KeySwitcherHost : IEngineContext, IDisposable
     /// <summary>
     /// Фокус перейшов на інший елемент будь-якої програми. Поля паролів у браузерах, WPF, UWP та Electron
     /// не є Win32 Edit, але повідомляють про себе через доступність (MSAA STATE_SYSTEM_PROTECTED,
-    /// UIA IsPassword → той самий прапорець). Обчислюється тут, у UI-потоці, а не в колбеку хука.
+    /// UIA IsPassword → той самий прапорець). Сам запит — виклик до чужого процесу без обмеження часу, тому
+    /// він іде в робочий потік (<see cref="RemoteCallWorker"/>): призупинений процес (екран блокування) не
+    /// відповідає, і в UI-потоці такий виклик зупиняв усю програму. Відповідь повертається сюди, в UI-потік.
     /// </summary>
     private void OnFocusEvent(nint hook, uint eventType, nint hwnd, int idObject, int idChild, uint thread, uint time)
     {
-        // H-02: виклики MSAA міжпроцесні, і під час них може прийти новіша подія — її результат важливіший.
+        // H-02: поки триває запит, може прийти новіша подія — важить лише її результат.
         int seq = Interlocked.Increment(ref _focusSeq);
         var root = hwnd != 0 ? Win32.GetAncestor(hwnd, Win32.GA_ROOT) : 0;
-        bool isPassword = false;
-        Accessibility.IAccessible? acc = null;
-        try
-        {
-            if (Win32.AccessibleObjectFromEvent(hwnd, idObject, idChild, out acc, out var child) == 0 && acc is not null)
-            {
-                isPassword = child is not null && IsProtected(acc, child);
-                // Фокус на самому вікні чи документі: спитати, який елемент усередині справді у фокусі.
-                if (!isPassword && child is int id && id == 0)
-                {
-                    switch (acc.accFocus)
-                    {
-                        case int focusedChild when focusedChild != 0:
-                            isPassword = IsProtected(acc, focusedChild);
-                            break;
-                        case Accessibility.IAccessible inner:
-                            try { isPassword = IsProtected(inner, 0); }
-                            finally { if (Marshal.IsComObject(inner)) Marshal.ReleaseComObject(inner); }
-                            break;
-                    }
-                }
-            }
-        }
-        catch
-        {
+        RemoteCallWorker.Shared.Run(
+            () => seq == Volatile.Read(ref _focusSeq) && Msaa.IsPasswordElement(hwnd, idObject, idChild, FocusRespondMs),
             // Програма не відповіла або не підтримує доступність — вважаємо, що це не пароль.
-        }
-        finally
-        {
-            if (acc is not null && Marshal.IsComObject(acc)) Marshal.ReleaseComObject(acc);
-        }
+            false, FocusBudgetMs, _ui,
+            isPassword => ApplyFocus(seq, root, isPassword));
+    }
+
+    /// <summary>Скільки чекати відповіді програми про елемент у фокусі (зайнята програма відповідає не одразу).</summary>
+    internal const int FocusBudgetMs = 1000;
+
+    private const uint FocusRespondMs = 500;
+
+    private void ApplyFocus(int seq, nint root, bool isPassword)
+    {
         if (seq != Volatile.Read(ref _focusSeq)) return;
         var foreground = Win32.GetForegroundWindow();
         // Подія з фонового вікна чи спливного списку (менеджер паролів) не змінює стан активного вікна.
@@ -563,9 +551,6 @@ internal sealed partial class KeySwitcherHost : IEngineContext, IDisposable
         _focusForeground = foreground;
         _focusIsPassword = isPassword;
     }
-
-    private static bool IsProtected(Accessibility.IAccessible acc, object child) =>
-        acc.get_accState(child) is int state && (state & Win32.STATE_SYSTEM_PROTECTED) != 0;
 
     /// <summary>
     /// Активним стало вікно іншої програми (В4): якщо для неї задано мову за замовчуванням, перемкнути розкладку.
@@ -789,9 +774,14 @@ internal sealed partial class KeySwitcherHost : IEngineContext, IDisposable
         uint nowTick = unchecked((uint)Environment.TickCount);
         long sinceInput = unchecked(nowTick - info.dwTime);
         long lastInput = now - sinceInput;
-        if (lastInput - _hooks.LastCallbackTick > 2000 && now - _lastReinstall > 30_000)
+        // Те саме введення двічі не рахується: без нового введення (ніч, заблокований екран) перевстановлення
+        // нічого не дало б, а повторювалось би щопівхвилини.
+        if (lastInput - _hooks.LastCallbackTick > 2000 && now - _lastReinstall > 30_000
+            && (!_reinstalledOnce || info.dwTime != _reinstalledForInput))
         {
             _lastReinstall = now;
+            _reinstalledOnce = true;
+            _reinstalledForInput = info.dwTime;
             Log.Info("хуки не отримують введення — перевстановлення");
             _hooks.Reinstall();
         }

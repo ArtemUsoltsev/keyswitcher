@@ -237,8 +237,9 @@ internal static class Win32
 
     public const int EM_GETSEL = 0x00B0;
     public const uint SMTO_ABORTIFHUNG = 0x0002;
+    public const int WM_NULL = 0x0000;
 
-    [DllImport("user32.dll", EntryPoint = "SendMessageTimeoutW")]
+    [DllImport("user32.dll", EntryPoint = "SendMessageTimeoutW", SetLastError = true)]
     public static extern nint SendMessageTimeout(nint hWnd, int msg, nint wParam, nint lParam,
         uint flags, uint timeoutMs, out nint result);
 
@@ -315,6 +316,13 @@ internal static class Win32
         [MarshalAs(UnmanagedType.Interface)] out Accessibility.IAccessible? ppvObject);
 
     public static readonly Guid IID_IAccessible = new("618736E0-3C3D-11CF-810C-00AA00389B71");
+
+    // Скасування вихідного виклику COM, що завис у чужому процесі (RemoteCallWorker).
+    [DllImport("ole32.dll")]
+    public static extern int CoEnableCallCancellation(nint pReserved);
+
+    [DllImport("ole32.dll")]
+    public static extern int CoCancelCall(uint dwThreadId, uint ulTimeout);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

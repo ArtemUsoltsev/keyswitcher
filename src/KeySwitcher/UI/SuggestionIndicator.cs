@@ -1,5 +1,6 @@
 using System.Drawing.Drawing2D;
 using KeySwitcher.Core;
+using KeySwitcher.Infrastructure;
 using KeySwitcher.Native;
 using KeySwitcher.UI.Fluent;
 
@@ -13,6 +14,7 @@ internal sealed class SuggestionIndicator : ClickThroughWindow
 {
     private readonly System.Windows.Forms.Timer _hide = new() { Interval = SwitchEngine.SuggestionMs };
     private string _text = string.Empty;
+    private int _request;
 
     /// <summary>Плашка зникла сама (час вийшов).</summary>
     public event Action? Expired;
@@ -45,10 +47,37 @@ internal sealed class SuggestionIndicator : ClickThroughWindow
         return new Size(w, LogicalToDeviceUnits(28));
     }
 
-    /// <summary>Показати підказку біля курсора активного вікна. false — курсор не знайдено.</summary>
-    public bool ShowFor(string text)
+    /// <summary>
+    /// Показати підказку біля курсора активного вікна. Де курсор, програма може відповісти не одразу
+    /// (<see cref="CaretLocator"/>): плашка з'являється після відповіді. Курсор не знайдено або показати
+    /// не вдалось — викликається <paramref name="notShown"/> (підказку треба скасувати). Якщо поки чекали,
+    /// підказку сховали чи замінили, не відбувається нічого.
+    /// </summary>
+    public void ShowFor(string text, Action notShown)
     {
-        if (LayoutIndicator.CaretRectangle() is not { } caret) return false;
+        int request = ++_request;
+        CaretLocator.Find(caret =>
+        {
+            if (request != _request || IsDisposed) return;
+            if (caret is not { } found)
+            {
+                notShown();
+                return;
+            }
+            try
+            {
+                Place(text, found);
+            }
+            catch (Exception ex)
+            {
+                notShown();
+                Log.Error("плашка підказки", ex);
+            }
+        });
+    }
+
+    private void Place(string text, Rectangle caret)
+    {
         SetText(text);
         var screen = Screen.FromPoint(caret.Location).WorkingArea;
         int x = Math.Clamp(caret.Left, screen.Left, Math.Max(screen.Left, screen.Right - Width));
@@ -59,7 +88,6 @@ internal sealed class SuggestionIndicator : ClickThroughWindow
         Win32.SetWindowPos(Handle, Win32.HWND_TOPMOST, 0, 0, 0, 0, Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE);
         _hide.Stop();
         _hide.Start();
-        return true;
     }
 
     /// <summary>Задати текст і розмір без показу (і для перевірки вигляду).</summary>
@@ -73,6 +101,7 @@ internal sealed class SuggestionIndicator : ClickThroughWindow
 
     public void HideNow()
     {
+        _request++;
         _hide.Stop();
         if (Visible) Hide();
     }

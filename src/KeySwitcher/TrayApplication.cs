@@ -381,7 +381,8 @@ internal sealed class TrayApplication : ApplicationContext
                 _suggestion.HideNow();
                 return;
             }
-            if (_host.PausedUntil is not null || !_suggestion.ShowFor(text)) _host.CancelSuggestion();
+            if (_host.PausedUntil is not null) _host.CancelSuggestion();
+            else _suggestion.ShowFor(text, _host.CancelSuggestion);
         }
         catch (Exception ex)
         {

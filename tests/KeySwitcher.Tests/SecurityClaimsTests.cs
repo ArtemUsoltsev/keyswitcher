@@ -89,7 +89,7 @@ public class SecurityClaimsTests
     {
         var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "user32.dll", "kernel32.dll", "oleacc.dll", "shell32.dll", "shcore.dll", "dwmapi.dll", "wintrust.dll"
+            "user32.dll", "kernel32.dll", "oleacc.dll", "ole32.dll", "shell32.dll", "shcore.dll", "dwmapi.dll", "wintrust.dll"
         };
         var import = new Regex(@"(DllImport|LibraryImport)\(\s*""(?<dll>[^""]+)""", RegexOptions.Compiled);
         var other = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
